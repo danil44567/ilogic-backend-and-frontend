@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Два адреса</title>
+  <link rel="stylesheet" href="14.css">
+</head>
+<body>
+  <div class="card">
+    <div class="stack">
+      <h2>Склад</h2>
+      <div class="list stack"></div>
+      <div class="buttons">
+        <button class="all" type="button">Весь склад</button>
+        <button class="one" type="button">Одна деталь</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const list = document.querySelector('.list');
+    const all = document.querySelector('.all');
+    const one = document.querySelector('.one');
+    let goods = [];
+
+    function show() {
+      list.textContent = '';
+      for (let i = 0; i < goods.length; i++) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = goods[i].name + ' ' + goods[i].price;
+        list.append(paragraph);
+      }
+    }
+
+    function load(name) {
+      fetch(name).then(function (response) {
+        return response.json();
+      }).then(function (items) {
+        goods = items;
+        show();
+      });
+    }
+
+    all.addEventListener('click', function () {
+      load('14-pick-all.json');
+    });
+
+    one.addEventListener('click', function () {
+      load('14-pick-one.json');
+    });
+  </script>
+</body>
+</html>

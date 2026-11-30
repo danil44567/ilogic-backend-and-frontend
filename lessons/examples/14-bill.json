@@ -1,0 +1,5 @@
+[
+  { "name": "Каша", "price": 10, "count": 2 },
+  { "name": "Хлеб", "price": 6, "count": 1 },
+  { "name": "Молоко", "price": 9, "count": 2 }
+]

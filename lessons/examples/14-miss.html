@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Пустой ответ</title>
+  <link rel="stylesheet" href="14.css">
+</head>
+<body>
+  <div class="card">
+    <div class="stack">
+      <h2>Архив</h2>
+      <div class="list stack"></div>
+      <div class="buttons">
+        <button class="empty" type="button">Пустой список</button>
+        <button class="missing" type="button">Нет такого файла</button>
+      </div>
+      <p class="note answer"></p>
+    </div>
+  </div>
+  <script>
+    const list = document.querySelector('.list');
+    const note = document.querySelector('.note');
+    const empty = document.querySelector('.empty');
+    const missing = document.querySelector('.missing');
+    let goods = [];
+
+    function show() {
+      list.textContent = '';
+      for (let i = 0; i < goods.length; i++) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = goods[i].name + ' ' + goods[i].price;
+        list.append(paragraph);
+      }
+    }
+
+    function load(name) {
+      fetch(name).then(function (response) {
+        return response.json();
+      }).then(function (items) {
+        note.textContent = '';
+        goods = items;
+        show();
+      }).catch(function () {
+        goods = [];
+        list.textContent = '';
+        note.textContent = 'Файл не открылся';
+      });
+    }
+
+    empty.addEventListener('click', function () {
+      load('14-miss-empty.json');
+    });
+
+    missing.addEventListener('click', function () {
+      load('14-miss-gone.json');
+    });
+  </script>
+</body>
+</html>

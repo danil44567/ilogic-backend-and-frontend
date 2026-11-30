@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>До цели</title>
+  <link rel="stylesheet" href="14.css">
+</head>
+<body>
+  <div class="card">
+    <div class="stack">
+      <h2>Заплыв</h2>
+      <p>Цель: 21</p>
+      <div class="list stack"></div>
+      <p>Сумма</p>
+      <p class="total answer">0</p>
+      <p>Осталось</p>
+      <p class="left answer">21</p>
+    </div>
+  </div>
+  <script>
+    const list = document.querySelector('.list');
+    const total = document.querySelector('.total');
+    const leftText = document.querySelector('.left');
+    const goal = 21;
+    let players = [];
+
+    function sum(items) {
+      let total = 0;
+      for (let i = 0; i < items.length; i++) {
+        total = total + items[i].points;
+      }
+      return total;
+    }
+
+    function left(goalValue, points) {
+      if (points > goalValue) {
+        return 0;
+      }
+      return goalValue - points;
+    }
+
+    function show() {
+      list.textContent = '';
+      for (let i = 0; i < players.length; i++) {
+        const card = document.createElement('div');
+        card.classList.add('product');
+
+        const nameText = document.createElement('p');
+        nameText.textContent = players[i].name + ' ' + players[i].points;
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = '+' + players[i].step;
+        button.addEventListener('click', function () {
+          players[i].points = players[i].points + players[i].step;
+          show();
+        });
+
+        card.append(nameText);
+        card.append(button);
+        list.append(card);
+      }
+      const score = sum(players);
+      total.textContent = score;
+      leftText.textContent = left(goal, score);
+    }
+
+    fetch('14-finish.json').then(function (response) {
+      return response.json();
+    }).then(function (items) {
+      players = items;
+      show();
+    });
+  </script>
+</body>
+</html>
