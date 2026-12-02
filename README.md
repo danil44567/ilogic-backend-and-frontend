@@ -14,3 +14,4 @@
 - [Занятие 12. Объект](lessons/12-obekt.md)
 - [Занятие 13. Новый блок](lessons/13-novyy-blok.md)
 - [Занятие 14. Список по адресу](lessons/14-spisok-po-adresu.md)
+- [Занятие 15. Город](lessons/15-gorod.md)

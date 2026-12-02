@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Выше нуля</title>
+  <link rel="stylesheet" href="15.css">
+</head>
+<body>
+  <div class="card">
+    <div class="stack">
+      <h2>Знак</h2>
+      <label>
+        Город
+        <input class="city" type="text" value="Москва">
+      </label>
+      <button class="add" type="button">Найти</button>
+      <div class="list stack"></div>
+      <p class="note answer"></p>
+      <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+    </div>
+  </div>
+  <script>
+    const list = document.querySelector('.list');
+    const city = document.querySelector('.city');
+    const add = document.querySelector('.add');
+    const note = document.querySelector('.note');
+    let cities = [];
+
+    function show() {
+      list.textContent = '';
+      for (let i = 0; i < cities.length; i++) {
+        const card = document.createElement('div');
+        card.classList.add('product');
+
+        const nameText = document.createElement('p');
+        nameText.textContent = cities[i].name;
+
+        const whereText = document.createElement('p');
+        whereText.classList.add('where');
+        whereText.textContent = cities[i].admin1 + ', ' + cities[i].country;
+
+        const degreeText = document.createElement('p');
+        degreeText.classList.add('degree');
+
+        const phraseText = document.createElement('p');
+        phraseText.classList.add('phrase');
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Температура';
+        button.addEventListener('click', function () {
+          weather(cities[i], degreeText, phraseText);
+        });
+
+        card.append(nameText);
+        card.append(whereText);
+        card.append(degreeText);
+        card.append(phraseText);
+        card.append(button);
+        list.append(card);
+      }
+    }
+
+    function weather(cityItem, paragraph, phrase) {
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + cityItem.latitude + '&longitude=' + cityItem.longitude + '&current=temperature_2m').then(function (response) {
+        return response.json();
+      }).then(function (data) {
+        paragraph.textContent = data.current.temperature_2m + '°';
+        if (data.current.temperature_2m > 0) {
+          phrase.textContent = 'Плюс';
+        } else {
+          phrase.textContent = 'Мороз';
+        }
+      });
+    }
+
+    function load(cityName) {
+      fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + cityName + '&count=5&language=ru').then(function (response) {
+        return response.json();
+      }).then(function (data) {
+        note.textContent = '';
+        cities = data.results;
+        show();
+      }).catch(function () {
+        cities = [];
+        list.textContent = '';
+        note.textContent = 'Такого города нет';
+      });
+    }
+
+    add.addEventListener('click', function () {
+      load(city.value);
+    });
+  </script>
+</body>
+</html>
