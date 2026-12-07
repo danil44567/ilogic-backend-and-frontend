@@ -1,5 +1,7 @@
 # Занятия по веб-разработке
 
+## Фронт
+
 - [Занятие 1. Первая веб-страница](lessons/01-pervaya-stranica.md)
 - [Занятие 2. Кнопки и блоки](lessons/02-knopki-i-bloki.md)
 - [Занятие 3. Блоки в ряд](lessons/03-bloki-v-ryad.md)
@@ -15,3 +17,8 @@
 - [Занятие 13. Новый блок](lessons/13-novyy-blok.md)
 - [Занятие 14. Список по адресу](lessons/14-spisok-po-adresu.md)
 - [Занятие 15. Город](lessons/15-gorod.md)
+
+## Бэк
+
+- [Введение](lessons/bek-vvedenie.md)
+- [Занятие 16. Сервер](lessons/16-server.md)
