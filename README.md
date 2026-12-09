@@ -22,3 +22,4 @@
 
 - [Введение](lessons/bek-vvedenie.md)
 - [Занятие 16. Сервер](lessons/16-server.md)
+- [Занятие 17. Счёт](lessons/17-schet.md)
