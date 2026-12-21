@@ -25,3 +25,4 @@
 - [Занятие 17. Счёт](lessons/17-schet.md)
 - [Занятие 18. Список](lessons/18-spisok.md)
 - [Занятие 19. Запись](lessons/19-zapis.md)
+- [Занятие 20. SQLite](lessons/20-sqlite.md)
