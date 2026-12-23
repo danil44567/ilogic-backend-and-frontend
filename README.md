@@ -26,3 +26,4 @@
 - [Занятие 18. Список](lessons/18-spisok.md)
 - [Занятие 19. Запись](lessons/19-zapis.md)
 - [Занятие 20. SQLite](lessons/20-sqlite.md)
+- [Занятие 21. Запись в базу](lessons/21-zapis-v-bazu.md)
